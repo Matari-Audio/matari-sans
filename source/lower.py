@@ -161,7 +161,7 @@ def lowercase(start,finish,path,poly,choose,t,h,soft,scale,text,opening,ink,bloc
     a_top=min(a,X*.278+z)
     shelf=X*(.426-.048*ink)
     y=shelf+a;foot=X+z-a;lo=(y+foot)/2
-    join_a=min(join,max(0,a-.57*t-z))
+    join_a=join*(1-ink**3)+min(join,max(0,a-.57*t-z))*(ink**3)
     make('a',w)
     lip=max(0,min(cap*.7,(X*.282-a_top+z)*.76))
     draw(*terminal(3,X*.282,u,False,lip),(5,5,w*.25,-z,m,-z),(w*.84,-z,w,9,w,X*.37),

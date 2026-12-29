@@ -389,38 +389,29 @@ def letters(weight=400,wdth=100,rond=0,opsz=16,square=0):
          (Ko-arm_o*fork_o,fork_o,0),(Ko,100),(Ko-bo,100),(Ko-arm_o*elbow_o,elbow_o,0),
          (t,(Ko-t)/arm_o,0),(t,100),(0,100))
     finish('K.beforeO')
-    # O.afterK (ss03): Machined chevron O mirroring K's exact arm/thigh slopes with true Edge.offset walls.
+    # O.afterK (ss03): Machined chevron O with EXACT K arm/thigh slopes (100% parallel seam, zero wedge).
     ok_fork=fork
-    xl_top=min(O*.40,(ok_fork+z)*arm*.84,max(3,O*.5-dv*1.1))
-    xl_bot=min(O*.40,(100+z-ok_fork)*thigh*.84,max(3,O*.5-dv*1.1))
-    sl_top=xl_top/(ok_fork+z); sl_bot=xl_bot/(100+z-ok_fork)
-    top_e=Edge(xl_top-(-z)*(-sl_top),-sl_top)
-    bot_e=Edge(xl_bot-(100+z)*sl_bot,sl_bot)
+    xl_top=(ok_fork+z)*arm
+    xl_bot=(100+z-ok_fork)*thigh
+    top_e=Edge(xl_top-(-z)*(-arm),-arm)
+    bot_e=Edge(xl_bot-(100+z)*thigh,thigh)
     top_i=top_e.offset(dv); bot_i=bot_e.offset(dv)
     ax,ay=top_i.cross(bot_i)
-    # Guard extreme condensed UltraBlack so inner chevron never crosses right wall O-dv.
-    max_ax=O-dv-max(4,dv*.35)
-    if ax>max_ax:
-        shrink=max_ax/max(1,ax)
-        xl_top*=shrink; xl_bot*=shrink
-        sl_top=xl_top/(ok_fork+z); sl_bot=xl_bot/(100+z-ok_fork)
-        top_e=Edge(xl_top-(-z)*(-sl_top),-sl_top)
-        bot_e=Edge(xl_bot-(100+z)*sl_bot,sl_bot)
-        top_i=top_e.offset(dv); bot_i=bot_e.offset(dv)
-        ax,ay=top_i.cross(bot_i)
-    ok_top_in=min(O/2,max(ax+1,top_i.at(dh-z)[0]))
-    ok_bot_in=min(O/2,max(ax+1,bot_i.at(100+z-dh)[0]))
-    ok_k=.56; ok_rx=O/2; ok_ry=50+z
-    ok_ra=(O-dv-O/2)*square_opening; ok_rb=(50+z-dh)*square_opening; ok_ck=.552285
-    start('O.afterK',O)
-    path((0,ok_fork),(xl_top,-z),(O/2,-z),
-         (O/2+ok_k*ok_rx,-z,O,50-ok_k*ok_ry,O,50),
-         (O,50+ok_k*ok_ry,O/2+ok_k*ok_rx,100+z,O/2,100+z),
+    # Keep exact K slopes at every corner; widen O.afterK only if extreme condensed UltraBlack needs room.
+    Ok=max(O,2*max(xl_top,xl_bot)+4,ax+dv+max(6,dv*.55))
+    ok_top_in=min(Ok/2,max(ax+1,top_i.at(dh-z)[0]))
+    ok_bot_in=min(Ok/2,max(ax+1,bot_i.at(100+z-dh)[0]))
+    ok_k=.56; ok_rx=Ok/2; ok_ry=50+z
+    ok_ra=(Ok-dv-Ok/2)*square_opening; ok_rb=(50+z-dh)*square_opening; ok_ck=.552285
+    start('O.afterK',Ok)
+    path((0,ok_fork),(xl_top,-z),(Ok/2,-z),
+         (Ok/2+ok_k*ok_rx,-z,Ok,50-ok_k*ok_ry,Ok,50),
+         (Ok,50+ok_k*ok_ry,Ok/2+ok_k*ok_rx,100+z,Ok/2,100+z),
          (xl_bot,100+z))
-    path((ax,ay),(ok_bot_in,100+z-dh),(O-dv-ok_ra,100+z-dh),
-         (O-dv-ok_ra+ok_ck*ok_ra,100+z-dh,O-dv,100+z-dh-ok_rb+ok_ck*ok_rb,O-dv,100+z-dh-ok_rb),
-         (O-dv,dh-z+ok_rb),
-         (O-dv,dh-z+ok_rb-ok_ck*ok_rb,O-dv-ok_ra+ok_ck*ok_ra,dh-z,O-dv-ok_ra,dh-z),
+    path((ax,ay),(ok_bot_in,100+z-dh),(Ok-dv-ok_ra,100+z-dh),
+         (Ok-dv-ok_ra+ok_ck*ok_ra,100+z-dh,Ok-dv,100+z-dh-ok_rb+ok_ck*ok_rb,Ok-dv,100+z-dh-ok_rb),
+         (Ok-dv,dh-z+ok_rb),
+         (Ok-dv,dh-z+ok_rb-ok_ck*ok_rb,Ok-dv-ok_ra+ok_ck*ok_ra,dh-z,Ok-dv-ok_ra,dh-z),
          (ok_top_in,dh-z),shape=False)
     finish('O.afterK')
     Z=span(65,71,79);q=offset(Z,100-2*h,.975*t)
