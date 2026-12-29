@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matari Sans · 1.000 (Open Source)</title>
+<style>
+@font-face{font-family:Matari;src:url(data:font/woff2;base64,__NEW_MATARI__) format('woff2');font-weight:100 1000;font-stretch:35% 200%;font-display:block}
+@font-face{font-family:Previous;src:url(data:font/woff2;base64,__OLD_MATARI__) format('woff2');font-weight:160 800;font-stretch:65% 150%;font-display:block}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 var(--font-sans,Arial,sans-serif);color:var(--foreground,#10100e)}
+main{max-width:980px;margin:auto;--w:450;--d:100;--r:0;--o:54;--s:0;--q:0;--a:0;--join:1;--nums:0;--ss03:0;--ss04:0;--ss06:0;--accent-ink:#294ccb;--ink:#191a17;--ground:#f6f6f3;--line:#d5d3cb}
+.paper{background:var(--ground);color:var(--ink);border-radius:var(--radius,5px);padding:0 4.2%;overflow:hidden}
+small,output{font:11px/1.45 var(--font-mono,monospace);letter-spacing:.045em;text-transform:uppercase}
+.bar,.options,.preset,label,.split{display:flex;justify-content:space-between;align-items:center;gap:9px}
+.bar{padding:15px 0 10px}.bar small:first-child,.index,output{color:var(--accent-ink)}
+.type{font:400 16px/1.25 Matari,sans-serif;font-synthesis:none;font-optical-sizing:none;font-kerning:normal;
+font-feature-settings:'calt' var(--join),'tnum' var(--nums),'ss03' var(--ss03),'ss04' var(--ss04),'ss06' var(--ss06);font-variation-settings:'wght' var(--w),'wdth' var(--d),'ROND' var(--r),'opsz' var(--o),'SPAC' var(--s),'SQRE' var(--q),'ASLT' var(--a);text-rendering:geometricPrecision}
+button,input{font:inherit;color:inherit;background:none;border:0;cursor:pointer;border-radius:0}
+button{padding:6px 0 5px;font-size:13px;font-weight:550;border-bottom:2px solid transparent}
+button[aria-pressed=true]{border-color:var(--accent-ink);color:var(--accent-ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent-ink);outline-offset:2px}
+button:hover{color:var(--accent-ink)}
+.title{display:flex;align-items:center;justify-content:center;min-height:clamp(94px,20vw,205px)}
+.fixed{min-width:0;white-space:pre;text-align:center;width:max-content;flex-shrink:0;margin-inline:auto}
+.title.long{padding-block:14px}
+.title.long #display{white-space:pre-wrap;width:100%;overflow-wrap:anywhere;text-wrap:balance;font-size:clamp(21px,4.3vw,44px)}
+.editor{padding:9px 0;display:flex;align-items:center;gap:14px;border-block:1px solid var(--line)}
+.editor input{cursor:text;font-size:15px;flex:1;min-width:0;padding:5px 0}
+.editor button{padding:4px 0}
+#message{color:var(--accent-ink);font-size:13px}
+.options,.preset{flex-wrap:wrap;gap:4px 15px}
+.options{padding:7px 0 11px}.preset{justify-content:flex-start}
+.sliders{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px 4%;border-bottom:1px solid var(--line);padding-bottom:9px}
+.sliders>div{grid-column:span 2}
+.sliders>div:nth-child(-n+3) label{color:var(--accent-ink)}
+.sliders>div:nth-child(-n+3) input{background-image:linear-gradient(to right,#294ccb 0 var(--value),#cfcec6 var(--value) 100%)}
+.brand{display:flex;align-items:center;gap:12px}.brand svg{width:47px;height:28px}
+.brand small{font-weight:bold}.bar .edition{letter-spacing:0}
+.routes{margin:0 -4.6%;background:#e6ebf9;padding:10px 4.6%}
+.routes .bar{padding:0 0 4px}
+.routes>button{display:grid;grid-template-columns:43px minmax(0,1fr);align-items:center;gap:8px;width:100%;padding:3px 0;text-align:left;border:0}
+.routes>button+button{border-top:1px solid #c8d1ee}
+.routes>button>span{min-width:0}
+.routes .type{display:block;margin:0;line-height:1.11}
+.routes small{letter-spacing:0}
+.routes .type:not(.fixed){font-size:clamp(16px,3.2vw,34px);overflow-wrap:anywhere;line-height:1.3;padding-block:5px}
+@media(max-width:560px){.routes>button{grid-template-columns:34px minmax(0,1fr)}.options .preset{gap:0 9px}.options{justify-content:flex-start}.options #reset{margin-left:auto}}
+
+label{font-size:13px;font-weight:550}
+input[type=range]{margin:0;display:block;width:100%;height:30px;appearance:none;background:linear-gradient(to right,#1c1b18 0 var(--value),#cfcec6 var(--value) 100%) no-repeat center/100% 2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;background:#1b1a17;border:2px solid var(--ground);width:13px;height:19px}
+input[type=range]::-moz-range-thumb{background:#1b1a17;border:2px solid var(--ground);width:9px;height:15px}
+.compare{display:grid;grid-template-columns:55px minmax(0,1fr);align-items:center;gap:4px 10px;padding:8px 0}
+.compare .fixed{margin:0;line-height:1.22}
+.compare .type:not(.fixed){overflow-wrap:anywhere;font-size:clamp(18px,4vw,40px)}
+.before{--q:0}
+.compare .index{font-weight:600}
+.compare small,.compare .index{font-size:11px}
+.context button{padding:0 0 3px}
+.context button+button{margin-left:1em}
+.context{display:flex;align-items:center;flex-wrap:wrap}
+.index{display:block}
+.note{font-size:13px;line-height:1.4;color:#51524c;margin:0;max-width:49em}
+.section{padding:16px 0 18px;border-bottom:1px solid var(--line)}
+.weightrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:3%;padding:7px 0 10px}
+.weightrow small{text-align:center;display:block;color:#565651}
+.weightrow .type{line-height:1.35}
+.right{letter-spacing:0;text-transform:none}
+.sample{padding:0 4.6% 3%;margin:0 -4.6%;background:#191a17;color:#f8f7f2}
+.sample .bar .type{font-size:clamp(13px,2.1vw,18px);--o:16}
+.sample .bar .type:first-child{color:#93aeff}
+.loop{display:grid;grid-template-columns:1fr 1fr;gap:4%;border-top:1px solid #50514a;margin-top:17px;padding-top:14px}
+.loop small{display:block;color:#93aeff;margin-bottom:4px}
+.loop>div{min-width:0}
+.loop .type{margin:0;line-height:1.25}
+.sample p{margin:0;max-width:41em;font-size:clamp(18px,3.1vw,29px);line-height:1.43;text-wrap:pretty;overflow-wrap:anywhere}
+.sample>.fixed{line-height:1.18;padding:9px 0 15px}
+details{padding:0;border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:14px 0;font-weight:550}
+.chart{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));background:var(--line);gap:1px;border:1px solid var(--line);margin:0 0 14px}
+.chart button{background:var(--ground);border:0;font-size:clamp(16px,3vw,28px);line-height:1.7;min-width:0;padding:4px 0}
+.chart button:hover{background:#eae6db}
+
+.rows{display:grid;gap:12px;padding:5px 0 16px}
+.rows .type{font-size:clamp(20px,4.7vw,45px);overflow-wrap:anywhere}
+footer{font-size:12px;color:#55554f;padding:14px 0 17px}
+@media(max-width:560px){
+ small,output{font-size:10px}.bar{padding:12px 0 8px}.options,.preset{gap:1px 11px}
+ button,label{font-size:12px}.editor{gap:10px}.editor input{font-size:14px}
+ .sliders{gap:0 6%}.sliders>div{grid-column:span 3}.brand svg{width:35px;height:21px}.brand{gap:7px}.routes small{font-size:9px}
+ .options .preset{display:grid;flex:1;grid-template-columns:repeat(3,1fr);gap:2px 7px}.options #reset{align-self:stretch;padding-left:12px;border-left:1px solid var(--line)}
+ .compare{grid-template-columns:42px minmax(0,1fr);column-gap:5px}.compare small,.compare .index{font-size:9px}
+ .context button+button{margin-left:.73em}.section>.split{flex-wrap:wrap}
+ .chart{grid-template-columns:repeat(7,minmax(0,1fr))}.chart button{font-size:5vw}
+ .sample{padding-bottom:18px}.note{font-size:12px}.sample .right{display:none}
+}
+@media(max-width:365px){.split small.right{display:none}.editor{gap:7px}}
+.meter{font-size:15px;line-height:1.6;padding:15px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+</style>
+<main id="proof">
+<div class="paper">
+<div class="bar"><div class="brand">__MARK__<small>Matari Sans</small></div><small class="edition">OFL-1.1 &nbsp; / &nbsp; 1.000</small></div>
+<div class="title"><div class="type fixed" id="display">MATARI AUDIO</div></div>
+<div class="editor"><small><label for="entry">Try it</label></small><input id="entry" value="MATARI AUDIO" spellcheck="false" maxlength="90">
+<button data-copy="KORRELATE">Korrelate</button><button data-copy="BUFFR">Buffr</button><button data-copy="MAXIMUM">Maximum</button><button data-copy="Matari Audio">Mixed</button></div>
+<div role="status" id="message"></div>
+<div class="options"><div class="preset"></div><button id="reset">Reset</button></div>
+<div class="sliders"></div>
+<div class="routes" aria-label="Choose width">
+<div class="bar"><small>Width</small><small class="right">Same size and weight (35% &ndash; 200%)</small></div>
+<button data-width="35"><small>35%</small><span><span class="fixed type" style="--d:35">Stereo 69</span></span></button>
+<button data-width="100"><small>100%</small><span><span class="fixed type" style="--d:100">Stereo 69</span></span></button>
+<button data-width="200"><small>200%</small><span><span class="fixed type" style="--d:200">Stereo 69</span></span></button>
+</div>
+<div class="section">
+<div class="split"><small class="index">Compare</small><div class="context">
+<button data-pair="Sos 689" aria-pressed="true">Curves</button><button data-pair="figs joy" aria-pressed="false">Lowercase</button><button data-pair="$@%°&amp;?" aria-pressed="false">Symbols</button><button data-pair="" aria-pressed="false">My text</button>
+</div></div>
+<div class="compare">
+<small>Round</small><div><div class="fixed type before">Sos 689</div></div>
+<small class="index">Live</small><div><div class="fixed type">Sos 689</div></div>
+</div>
+<div class="split"><div class="context"><button id="nums" aria-pressed="false">Tabular</button><button id="join" aria-pressed="true">Join MA</button><button id="ss03" aria-pressed="false">ss03 Chevron</button><button id="ss06" aria-pressed="false">ss06 Cradled</button><button id="ss04" aria-pressed="false">ss04 Bookends</button></div><small class="right">OpenType features</small></div>
+</div>
+<div class="sample">
+<div class="bar"><span class="type">Track 04</span><span class="type">128 BPM / 44.1 kHz</span></div>
+<div class="type fixed">Bass &amp; groove</div>
+<p class="type">At 02:48.31 the bass drops out. Bring it back at bar 86 and leave the kick at −12.6 dB.</p>
+<div class="loop"><div><small>Loop in</small><div class="type fixed">01:11.11</div></div><div><small>Loop out</small><div class="type fixed">02:48.88</div></div></div>
+</div>
+<div class="section">
+<div class="split"><small class="index">Weight</small><small class="right">Fixed weights</small></div>
+<div class="weightrow">
+<div><div class="fixed type" style="--w:100">Go</div><small>100</small></div>
+<div><div class="fixed type" style="--w:450">Go</div><small>450</small></div>
+<div><div class="fixed type" style="--w:1000">Go</div><small>1000</small></div>
+</div>
+<p class="note">Weight thickens strokes. Width changes the room inside each letter. Roundness softens the tips, while squareness flattens the curves.</p>
+</div>
+<details><summary>Optical size</summary>
+<div id="sizes"><div class="split"><small>16</small><div class="type fixed" style="--o:16">Tone 07</div></div>
+<div class="split"><small>72</small><div class="type fixed" style="--o:72">Tone 07</div></div></div>
+<p class="note">The text cut has taller lowercase letters and wider spacing. The display cut pulls the letters closer for headlines.</p><br></details>
+<details><summary>Compare with the previous font</summary>
+<div class="rows"><small>Form 0.500 · baseline</small><div class="type" style="font-family:Previous">MATARI AUDIO · STEREO 689</div><small>Matari Sans 1.000 · unified open-source release</small><div class="type">MATARI AUDIO · STEREO 689</div></div></details>
+<details><summary>Alphabet, figures and symbols</summary>
+<div class="rows"><div class="type">MATARI AUDIO</div><div class="type">ABCDEFGHIJKLMNOPQRSTUVWXYZ</div><div class="type">abcdefghijklmnopqrstuvwxyz</div><div class="type">0123456789</div><div class="type">$69.00 / €39 / £52</div></div><div class="type meter" style="--o:16;--nums:1">01 &nbsp; Main output &nbsp; −12.3 dB<br>02 &nbsp; Room left &nbsp; 00:28.41<br>03 &nbsp; Nightfall &nbsp; 44.1 kHz</div><div class="chart"></div></details>
+<footer>Mixed-case study for Matari Audio. Basic Latin, figures and selected symbols.</footer>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id),el=$('proof'),input=$('entry'),display=$('display')
+const axes=[['w','Weight',100,1000],['d','Width',35,200],['q','Squareness',0,100],['r','Roundness',0,100],['a','A slant',0,100],['o','Optical size',16,72],['s','Spacing',-12,80]]
+const styles=__PRESETS__,axisOrder=['w','d','r','o','s','q','a']
+const supported=new Set(COVERAGE)
+
+function fit(){
+ const available=$('proof').clientWidth
+ const groups=[['.routes .fixed',.985,79],['.compare .fixed',.99,91],['.weightrow .type',.98,94],['#sizes .type',.84,62],['.title .fixed',.995,available*.16],['.sample>.fixed',.99,94],['.loop .fixed',.99,40]]
+ for(const el of document.querySelectorAll(".fixed"))el.style.fontSize='100px'
+ const sizes=groups.map(([selector,ratio,limit])=>{
+   const cells=[...document.querySelectorAll(selector)]
+   const wanted=cells.map(cell=>{
+    const textWidth=cell.getBoundingClientRect().width
+    const width=cell.parentElement.clientWidth-parseFloat(getComputedStyle(cell.parentElement).paddingLeft)-parseFloat(getComputedStyle(cell.parentElement).paddingRight)
+    return width*ratio*100/Math.max(1,textWidth)
+   })
+   return [cells,Math.min(limit,...wanted)]
+ })
+ for(const [cells,size] of sizes)for(const cell of cells)cell.style.fontSize=size+'px'
+}
+function draw(){
+ const str=input.value.trim()||'MATARI AUDIO'
+ const example=str===input.defaultValue?'Stereo 69':str
+ for(const sample of document.querySelectorAll('.routes .type')){
+    sample.textContent=example
+    sample.classList.toggle('fixed',example.length<=18)
+    if(example.length>18)sample.style.removeProperty('font-size')
+ }
+ const pair=document.querySelector('[data-pair][aria-pressed=true]').dataset.pair||str
+ for(const cell of document.querySelectorAll('.compare .type')){
+   cell.textContent=pair
+   cell.classList.toggle('fixed',pair.length<=18)
+   if(pair.length>18)cell.style.removeProperty('font-size')
+ }
+ const missing=[...new Set([...str].filter(c=>!supported.has(c.codePointAt(0))))]
+ $('message').textContent=missing.length?'Shown using fallback type — '+missing.join(' '):''
+ display.textContent=str
+ display.parentNode.classList.toggle('long',str.length>18)
+ display.classList.toggle('fixed',str.length<=18)
+ if(str.length>18)display.style.removeProperty('font-size')
+ for(const [tag,title,min,max] of axes){
+   const v=+$(tag).value
+   $(tag+'Value').value=(tag==='s'&&v>0?'+':'')+v+(tag==='d'?'%':tag==='o'?' pt':'')
+   $(tag).style.setProperty('--value',(v-min)*100/(max-min)+'%')
+   el.style.setProperty('--'+tag,v)
+ }
+ for(const button of document.querySelectorAll('[data-width]'))button.setAttribute('aria-pressed',button.dataset.width===$('d').value)
+ for(const button of document.querySelectorAll('[data-style]'))button.setAttribute('aria-pressed',styles[button.dataset.style].every((v,i)=>v==+$(axisOrder[i]).value))
+ fit()
+}
+function preset(name){styles[name].forEach((v,i)=>$(axisOrder[i]).value=v);draw()}
+for(const [tag,title,min,max] of axes){
+ const box=document.createElement('div')
+ box.innerHTML='<label for="'+tag+'">'+title+'<output id="'+tag+'Value" for="'+tag+'"></output></label><input type="range" id="'+tag+'" min="'+min+'" max="'+max+'">'
+ document.querySelector('.sliders').append(box);$(tag).oninput=draw
+}
+for(const button of document.querySelectorAll('[data-width]'))button.onclick=()=>{
+ $('d').value=button.dataset.width;draw()
+}
+for(const name in styles){
+ const btn=document.createElement('button');btn.textContent=name;btn.dataset.style=name;btn.onclick=()=>preset(name);document.querySelector('.preset').append(btn)
+}
+for(const id of ['join','nums','ss03','ss04','ss06'])$(id).onclick=()=>{
+ const on=$(id).getAttribute('aria-pressed')!=='true'
+ $(id).setAttribute('aria-pressed',on);el.style.setProperty('--'+id,+on);draw()
+}
+for(const c of CHART){
+ const btn=document.createElement('button');btn.className='type';btn.textContent=c;btn.title='U+'+c.codePointAt(0).toString(16).toUpperCase().padStart(4,'0')
+ btn.onclick=()=>{input.value=c;draw();display.scrollIntoView({block:'center'})}
+ document.querySelector('.chart').append(btn)
+}
+for(const btn of document.querySelectorAll('[data-copy]'))btn.onclick=()=>{input.value=btn.dataset.copy;draw()}
+const choices=document.querySelectorAll('[data-pair]')
+function compare(btn){for(const choice of choices)choice.setAttribute('aria-pressed',choice===btn)}
+for(const btn of choices)btn.onclick=()=>{compare(btn);draw()}
+function reset(){
+ compare(choices[0])
+ input.value=input.defaultValue
+ for(const id of ['join','nums','ss03','ss04','ss06']){const value=id==='join';$(id).setAttribute('aria-pressed',value);el.style.setProperty('--'+id,+value)}
+ preset('Signature')
+}
+input.oninput=draw;input.onfocus=()=>input.select();$('reset').onclick=reset
+document.querySelectorAll('details').forEach(section=>section.ontoggle=fit)
+reset();new ResizeObserver(fit).observe(el)
+Promise.all(['Matari','Previous'].map(f=>document.fonts.load('400 100px '+f))).then(fit).catch(()=>$('message').textContent='Matari Sans could not load.')
+</script>
+</html>
