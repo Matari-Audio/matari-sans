@@ -1,8 +1,8 @@
 PYTHON ?= python3
 
-.PHONY: all build check measure page pack clean
+.PHONY: all build check measure page pack studio sync
 
-all: build check measure page pack
+all: build check measure page pack studio
 
 build:
 	$(PYTHON) source/build.py
@@ -18,3 +18,9 @@ page:
 
 pack:
 	$(PYTHON) source/pack.py
+
+studio:
+	$(PYTHON) source/studio.py
+
+sync:
+	$(PYTHON) source/sync.py

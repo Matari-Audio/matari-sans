@@ -171,6 +171,12 @@ def master(w,d,r,o,square):
             sub @upper M' by M.end;
             sub @upper A.mark' by A.end;
         } bookend_end;
+        @sentence_end=[period exclam question];
+        @open_quote=[quotedbl quotedblleft quoteleft];
+        lookup sentence_a {
+            sub @sentence_end space A' by A.mark;
+            sub @sentence_end space @open_quote A' by A.mark;
+        } sentence_a;
         feature calt {
             lookup ma_join;
             lookup caps_a;
@@ -181,6 +187,7 @@ def master(w,d,r,o,square):
         feature ss04 { lookup bookend_end; } ss04;
         feature ss05 { lookup at_interlock; lookup interlocks_chevron; lookup bookend_end; } ss05;
         feature ss06 { lookup at_interlock; lookup interlocks_cradled; } ss06;
+        feature ss07 { lookup sentence_a; } ss07;
         feature dlig { lookup at_interlock; lookup interlocks_chevron; } dlig;
         @proportional=[zero one two three four five six seven eight nine];
         @tabular=[zero.tab one.tab two.tab three.tab four.tab five.tab six.tab seven.tab eight.tab nine.tab];

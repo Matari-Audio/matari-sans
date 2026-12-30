@@ -12,6 +12,8 @@ All notable font iterations from the original Matari Display experiments through
   - `ss06`: Cradled `KO` (`K.beforeO` hugging pure `O`) + `AT` + `LA` + `FF` + `RA`.
   - `ss04`: Word-end auto-skew bookends (`M.end` `\`, `A.end` `\` with full `fit.py` kerning; preserves `MA` joins and leaves `E`/`F`/`T` square).
   - `ss05`: Full Hardware Mode (`ss03` + `ss04`).
+  - `ss07`: Sentence-start `A` after `. ! ?` (and optional opening quote) for prose (`calt 0, ss07 1`).
+- **Automated Studio cuts & cross-repo sync:** Added `source/studio.py` (`Studio/{Body,Head,Brand}.ttf`) and `source/sync.py` (`make sync`) so site, monorepo, and local system fonts always pull from one canonical build.
 
 ## 0.600 — Squarism, Footer Spacing & Optical Diagonals
 - Expanded `SQRE` response across the full alphabet and flattened `U` bottom curves.

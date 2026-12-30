@@ -79,6 +79,9 @@ def verify():
     assert [g for g,_ in shape('KORRELATE',features={'ss05':True})][5:8]==['L','A.end','T.afterA']
     assert [g for g,_ in shape('MAXIMUM',features={'ss05':True})][-1]=='M.end'
     assert [g for g,_ in shape('RATE',features={'ss02':True})][1:3]==['A.norm','T']
+    # Verify ss07 converts sentence-start A after . ! ? (and quotes) to A.mark while keeping DAW/AU normal.
+    s7=[g for g,_ in shape('Hello. Audio! “All good?” DAW AU.',features={'calt':False,'ss07':True}) if g in ('A','A.mark')]
+    assert s7==['A.mark','A.mark','A','A'],s7
     assert shape('MA',features={'calt':False})[0][0]=='M'
     assert shape('A',features={'ss01':True})[0][0]=='A.mark'
     assert shape('KORRELATE',features={'ss02':True})[6][0]=='A.norm'
