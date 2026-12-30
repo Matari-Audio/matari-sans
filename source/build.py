@@ -35,7 +35,7 @@ def sidebearing_adjust(n):
     if n=='A.end':return 1.6,-4.2
     if n in ('V','W','Y'):return -4.4,-4.4
     if n=='X':return -4.0,-4.0
-    if n=='T':return -3.2,-3.2
+    if n in ('T','T.afterA'):return -3.2,-3.2
     if n=='S':return -2.2,-2.2
     if n=='J':return -3.2,1.4
     if n in ('K','K.beforeO'):return 2.0,-4.2
@@ -124,7 +124,7 @@ def master(w,d,r,o,square):
     # Twin-rail FF lock (ss03/ss06): pull F directly onto F.join's extended top & middle bars.
     raw_pairs[('F.join','F')]=-round((pad*1.12)*16)
     fea_head="""languagesystem DFLT dflt; languagesystem latn dflt;
-        @upper=[A A.norm A.mark A.end B C D E F F.join G H I J K K.beforeO L L.join M M.join M.end N O O.afterK P Q R R.join S T U V W X Y Z];
+        @upper=[A A.norm A.mark A.end B C D E F F.join G H I J K K.beforeO L L.join M M.join M.end N O O.afterK P Q R R.join S T T.afterA U V W X Y Z];
         @lower=[a b c d e f g h i j k l m n o p q r s t u v w x y z];
         @letters=[@upper @lower];
         lookup ma_join {
@@ -138,6 +138,12 @@ def master(w,d,r,o,square):
             sub @upper A' by A.mark;
             sub A' @upper by A.mark;
         } caps_a;
+        lookup at_interlock {
+            ignore sub M.join A.mark' T;
+            ignore sub A.mark' T @lower;
+            sub A.mark' T by A.end;
+            sub A.end T' by T.afterA;
+        } at_interlock;
         lookup interlocks_chevron {
             ignore sub K O' @lower;
             ignore sub L' A.mark @lower;
@@ -170,12 +176,12 @@ def master(w,d,r,o,square):
             lookup caps_a;
         } calt;
         feature ss01 { sub A by A.mark; } ss01;
-        feature ss02 { sub M.join by M; sub M.end by M; sub A by A.norm; sub A.mark by A.norm; sub A.end by A.norm; } ss02;
-        feature ss03 { lookup interlocks_chevron; } ss03;
+        feature ss02 { sub M.join by M; sub M.end by M; sub A by A.norm; sub A.mark by A.norm; sub A.end by A.norm; sub T.afterA by T; } ss02;
+        feature ss03 { lookup at_interlock; lookup interlocks_chevron; } ss03;
         feature ss04 { lookup bookend_end; } ss04;
-        feature ss05 { lookup interlocks_chevron; lookup bookend_end; } ss05;
-        feature ss06 { lookup interlocks_cradled; } ss06;
-        feature dlig { lookup interlocks_chevron; } dlig;
+        feature ss05 { lookup at_interlock; lookup interlocks_chevron; lookup bookend_end; } ss05;
+        feature ss06 { lookup at_interlock; lookup interlocks_cradled; } ss06;
+        feature dlig { lookup at_interlock; lookup interlocks_chevron; } dlig;
         @proportional=[zero one two three four five six seven eight nine];
         @tabular=[zero.tab one.tab two.tab three.tab four.tab five.tab six.tab seven.tab eight.tab nine.tab];
         @digits=[@proportional @tabular];

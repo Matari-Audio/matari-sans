@@ -59,10 +59,15 @@ def verify():
     assert shape('KORRELATE')[6][0]=='A.mark'
     assert shape('RELAY')[3][0]=='A.mark'
     assert shape('AUDIO')[0][0]=='A.mark'
-    # Also test ss03 (Chevron KO + LA + FF + RA), ss04 (M.end / A.end), ss05 (combined), ss06 (Cradled KO).
+    # Also test ss03 (Chevron KO + AT + LA + FF + RA), ss04 (M.end / A.end), ss05 (combined), ss06 (Cradled KO).
     assert [g for g,_ in shape('KORRELATE',features={'ss03':True})][:2]==['K','O.afterK']
-    assert [g for g,_ in shape('KORRELATE',features={'ss03':True})][5:7]==['L.join','A.mark']
+    assert [g for g,_ in shape('KORRELATE',features={'ss03':True})][5:8]==['L','A.end','T.afterA']
+    assert [g for g,_ in shape('RELAY',features={'ss03':True})][2:4]==['L.join','A.mark']
+    assert [g for g,_ in shape('RATE',features={'ss03':True})][:3]==['R','A.end','T.afterA']
+    assert [g for g,_ in shape('ATTACK',features={'ss03':True})][:3]==['A.end','T.afterA','T']
+    assert [g for g,_ in shape('MATARI',features={'ss03':True})][:3]==['M.join','A.mark','T']
     assert [g for g,_ in shape('KORRELATE',features={'ss06':True})][:2]==['K.beforeO','O']
+    assert [g for g,_ in shape('KORRELATE',features={'ss06':True})][5:8]==['L','A.end','T.afterA']
     assert [g for g,_ in shape('BUFFR',features={'ss03':True})][2:4]==['F.join','F']
     assert [g for g,_ in shape('DRAMA',features={'ss03':True})][1:3]==['R.join','A.mark']
     assert [g for g,_ in shape('MAXIMUM',features={'ss04':True})][-1]=='M.end'
@@ -71,7 +76,9 @@ def verify():
     assert [g for g,_ in shape('EFFECT',features={'ss04':True})][0]=='E'
     assert [g for g,_ in shape('EFFECT',features={'ss04':True})][-1]=='T'
     assert [g for g,_ in shape('KORRELATE',features={'ss05':True})][:2]==['K','O.afterK']
+    assert [g for g,_ in shape('KORRELATE',features={'ss05':True})][5:8]==['L','A.end','T.afterA']
     assert [g for g,_ in shape('MAXIMUM',features={'ss05':True})][-1]=='M.end'
+    assert [g for g,_ in shape('RATE',features={'ss02':True})][1:3]==['A.norm','T']
     assert shape('MA',features={'calt':False})[0][0]=='M'
     assert shape('A',features={'ss01':True})[0][0]=='A.mark'
     assert shape('KORRELATE',features={'ss02':True})[6][0]=='A.norm'
@@ -135,7 +142,7 @@ def verify():
     joins={'C':(9,57,66),'G':(9,),'c':(9,57,66),'e':(24,33),'g':(34,43)}
     digits={name(c) for c in string.digits}
     tabs={g+'.tab' for g in digits}
-    names=set(string.ascii_letters)|digits|tabs|{'M.join','M.end','A.norm','A.mark','A.end','L.join','R.join','F.join','K.beforeO','O.afterK','colon.time','dollar'}
+    names=set(string.ascii_letters)|digits|tabs|{'M.join','M.end','A.norm','A.mark','A.end','T.afterA','L.join','R.join','F.join','K.beforeO','O.afterK','colon.time','dollar'}
     walls={}
     for i,combo in enumerate(settings):
         params=loc((*combo[:4],-12,combo[4],combo[5]))

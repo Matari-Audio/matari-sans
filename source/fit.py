@@ -23,7 +23,7 @@ def fit_pairs(font,pad):
     """
     import numpy as np
     figures=set("zero one two three four five six seven eight nine".split())
-    names=[g for g in font.getGlyphOrder() if len(g)==1 or g in ("M.join","M.end","A.norm","A.mark","A.end","L.join","R.join","F.join","K.beforeO","O.afterK") or g in figures]
+    names=[g for g in font.getGlyphOrder() if len(g)==1 or g in ("M.join","M.end","A.norm","A.mark","A.end","T.afterA","L.join","R.join","F.join","K.beforeO","O.afterK") or g in figures]
     # Include every segment endpoint within its half-unit band, plus the
     # intersections of straight and flattened quadratic edges with band edges.
     bands=280

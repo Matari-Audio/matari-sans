@@ -29,10 +29,10 @@ All rules are real OpenType `GSUB`/`GPOS` lookups — toggle them independently 
 | `calt` | **On** | Core brand DNA: `MA` join (`M.join` + `A.mark`) and automatic ALL-CAPS slanted `A` (`A.mark`). Mixed-case prose stays neutral. |
 | `ss01` | Off | Force Matari slanted `A` (`A.mark`) everywhere. |
 | `ss02` | Off | Pure neutral geometric (`M` + horizontal-bar `A.norm`, disables ligatures). |
-| `ss03` | Off | **Pair Interlocks (Chevron KO):** `KO` (`O.afterK` chevron mirroring `K`'s angle), `LA` (`5/8` mitered foot), `FF` (continuous twin-rail), `RA` (parallel `5/8` lock). Also exposed via `dlig`. |
+| `ss03` | Off | **Pair Interlocks (Chevron KO):** `KO` (`O.afterK` chevron mirroring `K`'s angle), `AT` (`A.end` pans left + `T.afterA` overgrows left with a parallel `5/8` miter, skipping `MA` so `MATARI` stays intact), `LA` (`5/8` mitered foot), `FF` (continuous twin-rail), `RA` (parallel `5/8` lock). Also exposed via `dlig`. |
 | `ss04` | Off | **Word-End Bookends:** Word-final `M` mirrors to `M.end` (`\`) and word-final `A` mirrors to `A.end` (`\`) in ALL-CAPS (skipping `MA` so `DRAMA` stays joined). Keeps `E`/`F`/`T` strictly square. |
 | `ss05` | Off | **Full Hardware Mode:** Enables both `ss03` + `ss04` with a single toggle. |
-| `ss06` | Off | **Pair Interlocks (Cradled KO):** Same `LA` + `FF` + `RA` interlocks, but keeps `O` pure and tucks `K.beforeO` cleanly into `O`. |
+| `ss06` | Off | **Pair Interlocks (Cradled KO):** Same `AT` + `LA` + `FF` + `RA` interlocks, but keeps `O` pure and tucks `K.beforeO` cleanly into `O`. |
 | `tnum` | Off | Tabular lining figures (`0`–`9`) with identical advance widths for meters and readouts. |
 | `rclt` | **On** | Vertically centers colons between digits (`02:48.31`). |
 
@@ -56,7 +56,7 @@ body {
   font-variation-settings: "ROND" 0, "SQRE" 0, "ASLT" 0, "opsz" 16;
 }
 
-/* Hardware wordmark (Chevron KO + LA + FF + RA + M/A bookends) */
+/* Hardware wordmark (Chevron KO + AT + LA + FF + RA + M/A bookends) */
 .wordmark {
   font-weight: 680;
   font-stretch: 105%;

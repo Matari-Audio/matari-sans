@@ -247,6 +247,16 @@ def letters(weight=400,wdth=100,rond=0,opsz=16,square=0):
     start('T',T)
     poly((0,0),(T,0),(T,h),(k+t/2,h,0),(k+t/2,100),(k-t/2,100),(k-t/2,h,0),(0,h))
     finish('T')
+    # T.afterA (ss03/ss05/ss06): left crossbar overgrows into A.end's 5/8 sloped back,
+    # mitered at the exact 5/8 pitch for a parallel seam while preserving T's right wing.
+    t_gap=2*(pad-.15+max(0,5-pad)*.30)
+    t_room=100*pitch-(T-t)/2-t_gap*(hypot(1,pitch)-1)
+    t_over=max(0.0,min(t_room*.85,T*.44))
+    k_a=k+t_over
+    t_cut=min(pitch*h,max(1.0,k_a-t/2-2.0))
+    start('T.afterA',T+t_over)
+    poly((0,0),(T+t_over,0),(T+t_over,h),(k_a+t/2,h,0),(k_a+t/2,100),(k_a-t/2,100),(k_a-t/2,h,0),(t_cut,h))
+    finish('T.afterA')
     from lower import counter,lowercase
     # Ease the corners toward round as the counter grows. On a wide,
     # light bowl the diagonal wall has much less ink to spare.

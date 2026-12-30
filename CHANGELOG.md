@@ -8,8 +8,8 @@ All notable font iterations from the original Matari Display experiments through
 - **Unified optical spacing:** Scaled base sidebearings (`pad`) smoothly with `wdth` (`scale**0.45`), tightened `fit.py` log-separation floor (`-1.55`) to eliminate flat-wall vs overhang gap jumps (`±5%` optical consistency across `35%`, `100%`, and `200%`), and balanced lowercase `i/l/n/h/m/u/k` rhythm.
 - **True parallel diagonal geometry (`0.600` → `1.0.0`):** Converted `w, v, x, y` to true `Edge.offset` geometry with optical diagonal thinning across `w, W, v, V, x, X, y, Y` so bold/black weights keep open counters instead of clogging.
 - **Modular OpenType rules (`ss03`–`ss06`, `dlig`):**
-  - `ss03` / `dlig`: Machined Chevron `KO` (`O.afterK` using true `Edge.offset` parallel walls), `LA` (`5/8` mitered foot), `FF` (continuous twin-rail), `RA` (`5/8` shortened leg).
-  - `ss06`: Cradled `KO` (`K.beforeO` hugging pure `O`) + `LA` + `FF` + `RA`.
+  - `ss03` / `dlig`: Machined Chevron `KO` (`O.afterK` using true `Edge.offset` parallel walls), `AT` (`A.end` left-panned + `T.afterA` left-overgrown with parallel `5/8` miter; skips `MA`), `LA` (`5/8` mitered foot), `FF` (continuous twin-rail), `RA` (`5/8` shortened leg).
+  - `ss06`: Cradled `KO` (`K.beforeO` hugging pure `O`) + `AT` + `LA` + `FF` + `RA`.
   - `ss04`: Word-end auto-skew bookends (`M.end` `\`, `A.end` `\` with full `fit.py` kerning; preserves `MA` joins and leaves `E`/`F`/`T` square).
   - `ss05`: Full Hardware Mode (`ss03` + `ss04`).
 
