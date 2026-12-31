@@ -92,6 +92,7 @@ def main():
         sync_site(args.site, woff2)
     else:
         for candidate in [
+            Path('/data/dev/projects/Web/matari-audio-site'),
             Path('/data/dev/projects/matari-audio-site'),
             Path('/data/dev/projects/derpcat-plugins-site'),
         ]:
